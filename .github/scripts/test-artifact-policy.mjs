@@ -82,6 +82,19 @@ runCase('reject broken meta refresh with reordered attributes', (root) => {
   writeFileSync(path, html.replace('<meta http-equiv="refresh" content="0; url=/pt/sobre/" />',
     "<meta content='0; URL=/pt/sobree/' HTTP-EQUIV='Refresh' />"));
 }, 'does not resolve');
+runCase('reject malformed meta refresh delay', (root) => {
+  const path = join(root, 'about.html');
+  const html = readFileSync(path, 'utf8');
+  assert.ok(html.includes('content="0; url=/pt/sobre/"'));
+  writeFileSync(path, html.replace('content="0; url=/pt/sobre/"', 'content="0s; url=/pt/sobre/"'));
+}, 'invalid meta refresh destination');
+runCase('ignore commented-out meta refresh', (root) => {
+  const path = join(root, 'about.html');
+  const html = readFileSync(path, 'utf8');
+  const active = '<meta http-equiv="refresh" content="0; url=/pt/sobre/" />';
+  assert.ok(html.includes(active));
+  writeFileSync(path, html.replace(active, '<!-- <meta http-equiv="refresh" content="0; url=/missing-test-route/" /> -->'));
+}, 'pass');
 runCase('reject credential-like content', (root) => {
   const path = join(root, 'index.html');
   const html = readFileSync(path, 'utf8');

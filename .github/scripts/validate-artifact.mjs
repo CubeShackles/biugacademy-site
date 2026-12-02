@@ -176,7 +176,7 @@ function checkLinks(sitePaths) {
   for (const path of sitePaths) {
     const ext = extname(path).toLowerCase();
     if (ext === '.html') {
-      const html = readFileSync(join(root, path), 'utf8');
+      const html = readFileSync(join(root, path), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
       const attributes = /\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/gi;
       for (const match of html.matchAll(attributes)) checkReference(match[2], path, siteSet);
       // Meta refresh redirects are independent of their fallback anchors.
@@ -187,7 +187,7 @@ function checkLinks(sitePaths) {
         }
         if (attrs.get('http-equiv')?.trim().toLowerCase() !== 'refresh') continue;
         const content = attrs.get('content') ?? '';
-        const target = content.match(/;\s*url\s*=\s*(.*?)\s*$/i)?.[1];
+        const target = content.match(/^\s*\d+(?:\.\d+)?\s*;\s*url\s*=\s*(.*?)\s*$/i)?.[1];
         if (!target) {
           fail(`invalid meta refresh destination in ${path}`);
           continue;
