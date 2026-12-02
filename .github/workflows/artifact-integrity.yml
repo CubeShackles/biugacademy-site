@@ -45,6 +45,6 @@ jobs:
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
       - name: Scan the complete checked-out repository for secrets
-        run: "$RUNNER_TEMP/gitleaks dir --redact --no-banner --verbose $GITHUB_WORKSPACE"
+        run: "$RUNNER_TEMP/gitleaks dir --redact --no-banner --verbose --ignore-gitleaks-allow $GITHUB_WORKSPACE"
       - name: Validate allowlist, content, links, and reproducible manifest
         run: node .github/scripts/validate-artifact.mjs "$GITHUB_WORKSPACE"

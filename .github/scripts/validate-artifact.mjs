@@ -179,6 +179,21 @@ function checkLinks(sitePaths) {
       const html = readFileSync(join(root, path), 'utf8');
       const attributes = /\b(?:href|src|poster)\s*=\s*(["'])(.*?)\1/gi;
       for (const match of html.matchAll(attributes)) checkReference(match[2], path, siteSet);
+      // Meta refresh redirects are independent of their fallback anchors.
+      for (const tag of html.matchAll(/<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)) {
+        const attrs = new Map();
+        for (const attr of tag[0].matchAll(/\b([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>\x60]+))/g)) {
+          attrs.set(attr[1].toLowerCase(), attr[2] ?? attr[3] ?? attr[4]);
+        }
+        if (attrs.get('http-equiv')?.trim().toLowerCase() !== 'refresh') continue;
+        const content = attrs.get('content') ?? '';
+        const target = content.match(/;\s*url\s*=\s*(.*?)\s*$/i)?.[1];
+        if (!target) {
+          fail(`invalid meta refresh destination in ${path}`);
+          continue;
+        }
+        checkReference(target.replace(/^(["'])(.*)\1$/, '$2'), path, siteSet);
+      }
       const srcsets = /\bsrcset\s*=\s*(["'])(.*?)\1/gi;
       for (const match of html.matchAll(srcsets)) {
         for (const candidate of match[2].split(',')) checkReference(candidate.trim().split(/\s+/, 1)[0], path, siteSet);

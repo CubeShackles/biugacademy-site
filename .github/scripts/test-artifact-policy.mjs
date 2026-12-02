@@ -70,6 +70,18 @@ runCase('reject unresolved internal routes', (root) => {
   const html = readFileSync(path, 'utf8');
   writeFileSync(path, html.replace('href="/"', 'href="/missing-test-route/"'));
 }, 'does not resolve');
+runCase('reject broken meta refresh with valid fallback', (root) => {
+  const path = join(root, 'about.html');
+  const html = readFileSync(path, 'utf8');
+  assert.ok(html.includes('content="0; url=/pt/sobre/"'));
+  writeFileSync(path, html.replace('content="0; url=/pt/sobre/"', 'content="0; url=/pt/sobree/"'));
+}, 'does not resolve');
+runCase('reject broken meta refresh with reordered attributes', (root) => {
+  const path = join(root, 'about.html');
+  const html = readFileSync(path, 'utf8');
+  writeFileSync(path, html.replace('<meta http-equiv="refresh" content="0; url=/pt/sobre/" />',
+    "<meta content='0; URL=/pt/sobree/' HTTP-EQUIV='Refresh' />"));
+}, 'does not resolve');
 runCase('reject credential-like content', (root) => {
   const path = join(root, 'index.html');
   const html = readFileSync(path, 'utf8');
