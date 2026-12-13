@@ -1667,3 +1667,8 @@ h1, h2, .section-title { font-weight: 600; letter-spacing: -.024em; }
   .discovery-page .brand img { width:31px; height:31px; }
   .discovery-page .language-switcher { margin-left:0; }
 }
+@media (max-width:360px) {
+  .discovery-page .language-switcher { gap:.1rem; }
+  .discovery-page .language-link { padding-inline:.16rem; }
+  .discovery-page .brand-text { font-size:.9rem; }
+}
