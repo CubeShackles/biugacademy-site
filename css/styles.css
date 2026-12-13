@@ -1660,3 +1660,10 @@ h1, h2, .section-title { font-weight: 600; letter-spacing: -.024em; }
 .disc-nav-search { display:inline-grid; place-items:center; flex:0 0 44px; width:44px; height:44px; color:#24485b; border-radius:8px; }
 .disc-nav-search:hover { background:#edf1f0; }
 @media (max-width:360px) { .disc-nav-search { flex-basis:36px; width:36px; } }
+@media (max-width:360px) {
+  .discovery-page .site-nav .inner { gap:.25rem; padding-inline:.45rem; }
+  .discovery-page .brand { gap:.28rem; }
+  .discovery-page .brand-text { font-size:.96rem; }
+  .discovery-page .brand img { width:31px; height:31px; }
+  .discovery-page .language-switcher { margin-left:0; }
+}
