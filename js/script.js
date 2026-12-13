@@ -17,12 +17,14 @@
       var open = links.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    function closeNav() {
+      links.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+    }
     links.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        links.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", closeNav);
     });
+    return closeNav;
   }
 
   function languageInPath(pathname) {
@@ -67,7 +69,7 @@
     targets.forEach(function (element) { observer.observe(element); });
   }
 
-  function initDiscovery() {
+  function initDiscovery(closeNav) {
     var root = document.querySelector("[data-catalog]");
     if (!root) return;
     var tools = root.querySelector("[data-catalog-tools]");
@@ -98,7 +100,17 @@
       });
     }
     var shortcut = document.querySelector(".disc-nav-search");
-    if (shortcut) shortcut.addEventListener("click", function () { input.focus({ preventScroll: true }); });
+    if (shortcut) shortcut.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 ||
+        event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      if (closeNav) closeNav();
+      if (root.id && window.location.hash !== "#" + root.id) {
+        window.history.pushState(null, "", "#" + root.id);
+      }
+      root.scrollIntoView({ block: "start" });
+      input.focus({ preventScroll: true });
+    });
     input.addEventListener("input", applyFilters);
     input.addEventListener("keydown", function (event) {
       if (event.key === "Escape") { input.value = ""; applyFilters(); }
@@ -158,10 +170,10 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initNav();
+    var closeNav = initNav();
     initLanguageSelector();
     initAcademyMotion();
-    initDiscovery();
+    initDiscovery(closeNav);
     initPromotions();
   });
 })();
