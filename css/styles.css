@@ -1248,35 +1248,9 @@ details.form-extra summary:focus-visible {
   display: none;
 }
 
-/* Reveal-on-scroll (classes applied by js/script.js) */
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 0.7s var(--ease),
-    transform 0.7s var(--ease);
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .btn,
-  .tile {
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  .btn, .tile { transition: none; }
 }
 
 @media (max-width: 768px) {
@@ -1531,4 +1505,40 @@ h1, h2, .section-title { font-weight: 600; letter-spacing: -.024em; }
 }
 @media (max-width: 340px) {
   .academy-masthead h1 { font-size: 2.3rem; }
+}
+
+/* Course catalogue, open lessons and the Academy motion system. */
+#orcamento-familiar, #areas { scroll-margin-top: 7rem; }
+.lesson-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, .52fr); gap: clamp(1.6rem, 6vw, 5rem); align-items: start; }
+.lesson-label { color: #8e471c; font-size: .8rem; font-weight: 650; letter-spacing: .1em; margin-bottom: .75rem; }
+.lesson-intro { color: var(--muted); max-width: 58ch; margin-top: .8rem; }
+.lesson-steps { display: grid; gap: .9rem; padding-left: 1.5rem; margin: 1.5rem 0 0; }
+.lesson-steps li { padding: .7rem 0 0 .28rem; border-top: 1px solid #d9dde0; }
+.lesson-steps li::marker { color: #8e471c; font-weight: 650; }
+.lesson-steps h3, .lesson-practice h3 { font: 600 1.4rem/1.2 var(--serif); margin-bottom: .36rem; }
+.lesson-steps p { max-width: 60ch; color: var(--muted); }
+.lesson-practice { background: #f3efe7; border-top: 2px solid #a65929; padding: clamp(1rem, 3vw, 1.8rem); }
+.lesson-practice details { border-top: 1px solid #bfb1a2; margin-top: .9rem; }
+.lesson-practice summary { cursor: pointer; color: #733a19; font-weight: 650; padding: .78rem 0; }
+.lesson-practice summary::marker { color: #8e471c; }
+.course-areas { background: #edf0ed; border-top: 1px solid #d9dde0; }
+.course-areas .grid-cards { margin: 1.45rem 0 1.3rem; }
+.course-areas .tile { border-top-color: #a65929; }
+.course-areas .tile-badge { background: #f2ece1; color: #673a20; border-radius: 2px; }
+
+@media (max-width: 740px) {
+  .lesson-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .academy-masthead .cohort-panel { animation: academy-copper-rule 260ms cubic-bezier(.2,.7,.25,1) both; }
+  .academy-in-view { animation: academy-paper-settle 240ms cubic-bezier(.2,.7,.25,1) both; }
+  .lesson-practice details[open] > p { animation: academy-paper-settle 170ms ease-out both; }
+  .btn, .nav-links a, .language-link, .course-areas .tile {
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  }
+  @keyframes academy-copper-rule { from { border-top-color: #607081; } to { border-top-color: #c88b61; } }
+  @keyframes academy-paper-settle { from { opacity: .9; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .academy-in-view, .cohort-panel, .lesson-practice details > p, .nav-links a, .language-link { animation: none; transition: none; }
 }
