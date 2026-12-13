@@ -50,33 +50,26 @@
     });
   }
 
-  function initReveal() {
+  function initAcademyMotion() {
     if (!("IntersectionObserver" in window)) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
     var targets = document.querySelectorAll(
-      "main .section, main .tile, .page-hero, .waitlist-wrap"
+      ".academy-reading article, .academy-chapters article, .lesson-practice, .course-areas .tile"
     );
     if (!targets.length) return;
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.06 }
-    );
-    targets.forEach(function (el) {
-      el.classList.add("reveal");
-      io.observe(el);
-    });
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("academy-in-view");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    targets.forEach(function (element) { observer.observe(element); });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initLanguageSelector();
-    initReveal();
+    initAcademyMotion();
   });
 })();

@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Programas | BIU.G Academy</title>
+    <title>Cursos | BIU.G Academy</title>
     <link rel="canonical" href="https://biugacademy.org/programs/" />
     <meta
       name="description"
-      content="Programas em desenvolvimento na BIU.G Academy — competências práticas para Angola."
+      content="Explore os cursos da BIU.G Academy. Comece com uma lição gratuita sobre orçamento familiar, sem criar conta."
     />
     <link rel="icon" type="image/png" href="/assets/biug-academy-logo.png" />
     <link rel="apple-touch-icon" href="/assets/biug-academy-logo.png" />
@@ -37,7 +37,7 @@
           <li><a href="/">Início</a></li>
           <li><a href="/pt/como-funciona/">Como funciona</a></li>
           <li><a href="/pt/sobre/">Sobre</a></li>
-          <li><a href="/programs/" class="is-active" aria-current="page">Programas</a></li>
+          <li><a href="/programs/" class="is-active" aria-current="page">Cursos</a></li>
           <li><a href="/apply/">Candidaturas</a></li>
           <li><a href="/pt/boletim/">Boletim</a></li>
           <li><a href="/portal/#pt">Área de aprendizagem</a></li>
@@ -50,25 +50,55 @@
       </div>
     </header>
     <main>
-      <header class="page-hero">
-        <div class="container">
-          <h1>Programas em desenvolvimento</h1>
-          <p class="sub">
-            A literacia financeira é o primeiro programa. As restantes áreas estão em preparação ou previstas.
-          </p>
+      <section class="academy-masthead" aria-labelledby="catalogue-title">
+        <div class="academy-shell academy-hero-grid">
+          <div>
+            <p class="editorial-eyebrow">BIU.G ACADEMY / ANGOLA</p>
+            <h1 id="catalogue-title">Cursos ao seu ritmo</h1>
+            <p class="academy-lede">Comece com uma lição de literacia financeira e acompanhe as próximas áreas de formação.</p>
+            <div class="academy-actions">
+              <a class="btn btn-primary" href="#orcamento-familiar">Começar a lição</a>
+              <a class="btn btn-secondary" href="#areas">Explorar áreas</a>
+            </div>
+          </div>
+          <aside class="cohort-panel" aria-label="Detalhes da lição">
+            <dl>
+              <div><dt>Disponível agora</dt><dd>Orçamento familiar</dd></div>
+              <div><dt>Formato</dt><dd>Lição escrita em português</dd></div>
+              <div><dt>Acesso</dt><dd>Gratuito, sem criar conta</dd></div>
+            </dl>
+          </aside>
         </div>
-      </header>
-      <section class="section section-light">
-        <div class="section-inner">
+      </section>
+      <section class="academy-region" id="orcamento-familiar" aria-labelledby="lesson-title">
+        <div class="academy-shell lesson-grid">
+          <div>
+            <p class="lesson-label">LITERACIA FINANCEIRA / LIÇÃO ABERTA</p>
+            <h2 id="lesson-title">Orçamento familiar com rendimentos variáveis</h2>
+            <p class="lesson-intro">Planeie o mês com o dinheiro que já tem, mesmo quando não sabe exactamente quanto vai receber nas próximas semanas.</p>
+            <ol class="lesson-steps">
+              <li><h3>Registe o que tem disponível</h3><p>Some o dinheiro que já recebeu e que pode usar este mês. Deixe de fora vendas, pagamentos ou transferências que ainda não chegaram.</p></li>
+              <li><h3>Reserve para o essencial</h3><p>Liste as despesas e as datas em que vencem. Separe primeiro o que precisa para renda, alimentação, transporte e contas de casa. Inclua as prestações que já assumiu.</p></li>
+              <li><h3>Reveja o plano quando entrar dinheiro</h3><p>Subtraia as despesas do valor disponível. Se faltar dinheiro, identifique o que pode adiar antes do vencimento. Quando receber um pagamento, actualize o orçamento antes de assumir novas despesas.</p></li>
+            </ol>
+          </div>
+          <aside class="lesson-practice" aria-labelledby="practice-title">
+            <p class="lesson-label">EXERCÍCIO / VALORES ILUSTRATIVOS</p>
+            <h3 id="practice-title">Faça as contas</h3>
+            <p>Tem 95.000 Kz disponíveis e espera receber mais 30.000 Kz. As despesas essenciais deste mês somam 80.000 Kz. Quanto sobra hoje depois de reservar esse valor?</p>
+            <details>
+              <summary>Ver resposta</summary>
+              <p><strong>15.000 Kz.</strong> Subtraia 80.000 Kz dos 95.000 Kz já disponíveis. Os 30.000 Kz só entram nas contas quando forem recebidos.</p>
+            </details>
+          </aside>
+        </div>
+      </section>
+      <section class="academy-region course-areas" id="areas" aria-labelledby="areas-title">
+        <div class="academy-shell">
+          <h2 id="areas-title">Próximas áreas de formação</h2>
+          <p class="lesson-intro">Estas áreas ainda não têm cursos abertos. As candidaturas à primeira turma de Literacia Financeira também não estão abertas.</p>
           <div class="grid-cards">
-            <article class="tile">
-              <span class="tile-badge">Primeira turma</span>
-              <h3>Literacia Financeira</h3>
-              <p>
-                Orçamento, controlo financeiro, poupança e disciplina financeira para o dia a dia e
-                pequenos negócios.
-              </p>
-            </article>
+
             <article class="tile">
               <span class="tile-badge">Em desenvolvimento</span>
               <h3>Pequenos Negócios</h3>
@@ -81,19 +111,18 @@
               <span class="tile-badge">Em desenvolvimento</span>
               <h3>Competências Digitais</h3>
               <p>
-                Confiança digital para trabalho moderno, ferramentas de produtividade e presença
-                online.
+                Usar folhas de cálculo, organizar ficheiros e trabalhar com ferramentas online.
               </p>
             </article>
             <article class="tile">
-              <span class="tile-badge tile-badge--future">Programa previsto</span>
+              <span class="tile-badge tile-badge--future">Previsto</span>
               <h3>Dados e Automação</h3>
               <p>
-                Introdução à análise de dados e à automação em contextos práticos.
+                Organizar dados, ler tabelas e automatizar tarefas repetitivas.
               </p>
             </article>
             <article class="tile">
-              <span class="tile-badge tile-badge--future">Programa previsto</span>
+              <span class="tile-badge tile-badge--future">Previsto</span>
               <h3>Desenvolvimento de Software</h3>
               <p>
                 Fundamentos de programação, desenvolvimento web e ferramentas para construção de
@@ -101,14 +130,14 @@
               </p>
             </article>
             <article class="tile">
-              <span class="tile-badge tile-badge--future">Programa previsto</span>
+              <span class="tile-badge tile-badge--future">Previsto</span>
               <h3>Mercados financeiros e investimento</h3>
               <p>
                 Leitura de instrumentos financeiros e dos riscos associados, em contexto formativo.
               </p>
             </article>
             <article class="tile">
-              <span class="tile-badge tile-badge--future">Programa previsto</span>
+              <span class="tile-badge tile-badge--future">Previsto</span>
               <h3>Tecnologia Cívica</h3>
               <p>
                 Tecnologia aplicada a problemas públicos, governação local e participação cívica
@@ -116,17 +145,13 @@
               </p>
             </article>
             <article class="tile">
-              <span class="tile-badge tile-badge--future">Programa previsto</span>
+              <span class="tile-badge tile-badge--future">Previsto</span>
               <h3>Agricultura e Sistemas Locais de Negócio</h3>
               <p>Sistemas de negócio para agricultura, cadeias de valor locais e economia rural.</p>
             </article>
+
           </div>
-        </div>
-      </section>
-      <section class="section cohort">
-        <div class="section-inner" style="text-align: center">
-          <p>Quer fazer parte da primeira turma?</p>
-          <a href="/apply/" class="btn btn-primary">Ver estado das candidaturas</a>
+          <a class="btn btn-primary" href="/apply/">Consultar candidaturas</a>
         </div>
       </section>
     </main>
@@ -149,7 +174,7 @@
           <a href="/">Início</a>
           <a href="/platform/">Como funciona</a>
           <a href="/about/">Sobre</a>
-          <a href="/programs/">Programas</a>
+          <a href="/programs/">Cursos</a>
           <a href="/apply/">Candidaturas</a>
           <a href="/portal/#pt">Área de aprendizagem</a>
           <a href="/pt/contacto/">Contacto</a>
