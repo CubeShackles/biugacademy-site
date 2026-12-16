@@ -1630,6 +1630,8 @@ h1, h2, .section-title { font-weight: 600; letter-spacing: -.024em; }
 .disc-footer-nav h3 { margin-bottom:.35rem; }
 .disc-footer-nav a { display:block; width:fit-content; margin:.15rem 0; }
 .disc-footnote { display:flex; gap:.55rem; align-items:center; color:#e5d8c8; }
+.disc-footnote a { display:flex; gap:inherit; align-items:center; color:inherit; }
+.disc-footnote a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
 .disc-disclosure { font-size:.88rem; color:#c9d1d6; padding-top:.4rem; }
 .discovery-page [hidden] { display:none !important; }
 @media (max-width: 1000px) { .disc-topic-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
